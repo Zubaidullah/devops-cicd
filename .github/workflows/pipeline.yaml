@@ -1,0 +1,24 @@
+name: DevOps CI/CD Pipeline
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+    # You can also specify paths to trigger the workflow only when certain files are changed
+jobs:
+# This job will run on the latest version of Ubuntu
+  build:
+    runs-on: ubuntu-latest
+    # Steps represent a sequence of tasks that will be executed as part of the job
+    steps:
+      - uses: actions/checkout@v5
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '16'
+      - name: Install dependencies
+        run: npm install
+      - name: Run application
+        run: npm run run
+      - name: Run tests
+        run: npm test
